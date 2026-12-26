@@ -2,6 +2,8 @@
 
 [**Spielen**](https://godmodeai2025.github.io/hammerlicht/)
 
+[**Spielszene als GIF** · 3,0 s](bilder/spiel.gif) · [Vorher und nachher](PROMPT.md#bildvergleich) · [Steuerung](PROMPT.md#bedienung) · [Architektur](docs/ARCHITEKTUR.md)
+
 Ein kleiner Tonheld stapft von Kampf zu Kampf. Du wählst nach jedem Sieg eine von drei Karten. Eine Waffe erhöht die Schlagkraft, ein Zauber verstärkt oder schützt den Helden und ein Freund hilft im Kampf.
 
 ## Start und Steuerung

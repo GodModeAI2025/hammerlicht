@@ -76,3 +76,33 @@ Die Kämpfe folgen einer festen Reihenfolge aus Biss, Hammerschlag und Beute. In
 Der Test zählt zwanzig fliegende Figuren und 20 Gold im ersten Kampf. Mit den Waffen erreicht der Held Kampf elf. Nach der Niederlage erhöht das Andenken die Startstärke von 27 auf 34. Mit anderen Karten führt die zweite Runde bis in die Frostwiese ab Kampf 16. Beim ersten Hammerschlag laufen Flammen über den Boden und alle zwanzig Figuren fliegen gleichzeitig davon. Die Bilder zeigen den Schlag und den wachsenden Ring. Prüfe den Vergleich bei identischer Eingabefolge. Miss die Bildrate mit laufender Uhr. Prüfe Start und Steuerung bei 320 Pixeln Breite, Hoch- und Querformat. Spiele zu zweit bis zur Wertung, trenne den Datenkanal und prüfe Wiederaufnahme und Revanche. Protokolliere, was wirklich auf Geräten und was in Browserprozessen geprüft wurde.
 
 Die vier Landschaften wiederholen sich. Bei einem neuen Versuch bleibt jeweils ein Fundstück. Wer die Website-Daten entfernt, verliert Rekord und Andenken.
+
+## Grafik und Steuerung · 26. Dezember 2026
+
+Begleite den Tonhelden durch die Kämpfe. Entscheide nach jedem Sieg zwischen Waffe, Zauber und Freund. Erhalte Regeln, Spielstände und vorhandene Spielarten. Nutze die bestehende Darstellung und Eingabesteuerung. Zeige die nächste Aktion vor dem Auslösen und gib nach der Eingabe eine sichtbare Rückmeldung. Bewahre das Solospiel ohne Netz und den zweiten Platz per Einladungslink.
+
+### Bedienung
+
+1 – Waffe · 2 – Zauber · 3 – Freund · Klick – Karte auswählen
+
+Der Held kämpft selbst. Tippe nach jedem Sieg auf eine der drei Karten.
+
+### Was sich im Spiel gezeigt hat
+
+Ein Knopf zum Angriff wäre irreführend, weil der Held selbst kämpft. Die Anleitung verlegt die Entscheidung auf den Moment der Kartenwahl.
+
+Ein warmer Lichtkegel hebt die Tonfiguren vom Hintergrund ab. Weniger Nebel lässt die äußeren Gegner am Rand des Feuerrings erkennbar.
+
+### Wiederholbare Prüfung
+
+Den ersten Kampf abwarten, eine Karte per Taste wählen und bei der nächsten Auswahl tippen. Jede Wahl darf genau einen Kampf auslösen.
+
+Mit eingerichteter Testumgebung laufen `npm test`, `npm run test:browser`, `npm run test:online`. Für die letzte Prüfung brauchen die beiden Browser eine Netzverbindung. Die [Architektur](docs/ARCHITEKTUR.md) nennt die verwendeten Bausteine und die Grenzen der Prüfung.
+
+### Bildvergleich
+
+Bild 5 von 12, Spielschritt 101 im selben Ablauf. [Spielszene als GIF ansehen](bilder/spiel.gif).
+
+| Vorher | Nachher |
+| --- | --- |
+| ![Hammerlicht vor der Änderung](bilder/steuerung-vorher.jpg) | ![Hammerlicht nach der Änderung](bilder/steuerung-nachher.jpg) |

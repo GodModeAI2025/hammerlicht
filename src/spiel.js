@@ -128,7 +128,7 @@ function imp(id){
 
 function woods(){
   world({top:'#10273b',horizon:'#132038',ground:'#0f0b22',light:'#7fbfef',ambient:'#6b85b1',sun:[-11,14,-11],
-    shadow:13,map:1024,density:.042,fog:'#13122c',hemi:.962,reflect:.311,power:1.382,glow:0,far:115,exposure:1.104});
+    shadow:13,map:1024,density:.034,fog:'#20172e',hemi:1.26,reflect:.4,power:1.76,glow:0,far:115,exposure:1.104});
   const ground=mat(0x414832,{roughness:.962,bumpMap:raw,bumpScale:.127});
   const field=mesh(scene,grid(55,55,(u,v)=>{
     const x=(u-.5)*68,z=(.5-v)*68;
@@ -197,7 +197,7 @@ function woods(){
   key=new T.SpotLight(0xffe6ab,251,21,.78,.72,1.52);key.position.set(-1.64,9.42,3.3);
   scene.add(key);scene.add(key.target);
   baseLight=new T.PointLight(0xffb66c,6.42,5.84,1.47);scene.add(baseLight);
-  const bounce=new T.DirectionalLight(0xffedcd,1.31);bounce.position.set(1,2.1,5.51);scene.add(bounce);
+  const bounce=new T.DirectionalLight(0xffe6b4,1.47);bounce.position.set(1,2.1,5.51);scene.add(bounce);
   kick=new T.PointLight(0xff6812,0,11,1.56);scene.add(kick);
   shadePool=shade(scene,2.73,2.3,0,.026,0,.71);
   stages.push(field);
@@ -551,5 +551,5 @@ function overlay(c,w,h){
 run({id:'hammerlicht',duo,title:'Hammer\nlicht',over:'Die Nachtwache',start:'Auf ins Feld',stick:false,
   text:'Der kleine Held kämpft allein. Nach jedem Sieg wählst du eine Waffe, einen Zauber oder einen Freund.',
   aside:'Alle fünf Kämpfe wechselt der Ort. Das letzte Fundstück begleitet dich beim nächsten Versuch.',
-  keys:'Der Held kämpft selbst.   1   Waffe      2   Zauber      3   Freund',phone:'Wähle nach jedem Sieg eine der drei Karten aus.',
+  controls:[['1','Waffe'],['2','Zauber'],['3','Freund'],['Klick','Karte auswählen']],phone:'Der Held kämpft selbst. Tippe nach jedem Sieg auf eine der drei Karten.',
   setup,reset,tick,draw,overlay});
