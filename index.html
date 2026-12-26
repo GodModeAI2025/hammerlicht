@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OvfV2HYDMbt2/LJquVRgFEScm0cuW/ARhfSrLYQxD94=' 'sha256-rDzfgsbSlcrTghq5yGxEssbGVtXpfn60U4Czw+hxJ0w=' 'sha256-oqres4E0Y0mKKkX8eDirl/AU4X54FJkZzlpNhzroAgY='; style-src 'unsafe-inline'; img-src data: blob:; connect-src wss://0.peerjs.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OvfV2HYDMbt2/LJquVRgFEScm0cuW/ARhfSrLYQxD94=' 'sha256-rDzfgsbSlcrTghq5yGxEssbGVtXpfn60U4Czw+hxJ0w=' 'sha256-owaLrcrOb8q8KTvYRI4T8OcwqMZlUiaZ1A+1X40/UI8='; style-src 'unsafe-inline'; img-src data: blob:; connect-src wss://0.peerjs.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101a22">
 <meta name="referrer" content="no-referrer">
@@ -24,7 +24,7 @@ button:disabled{opacity:.42;cursor:default}
 #overlay,#interface,#hud,#coach,#flash,#panels,#touch{pointer-events:none}
 #interface{isolation:isolate}#interface button,#interface [role=button]{pointer-events:auto}
 #gameTools,.row,.pill,.action,.primary,.panel-buttons,#touch{display:flex;align-items:center;gap:9px}
-#gameTools{position:absolute;right:var(--space);top:var(--pad-top);z-index:5}
+#gameTools{position:absolute;right:max(var(--space),env(safe-area-inset-right));top:var(--pad-top);z-index:5}
 .tool,.action,.pill{min-height:44px;min-width:44px;border-radius:50px;border:1px solid #fff4;background:#0913208c;color:white;justify-content:center;backdrop-filter:blur(10px)}
 .tool{display:grid;place-items:center}
 .tool svg{stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px}
@@ -33,7 +33,7 @@ button:disabled{opacity:.42;cursor:default}
 .secondary{border-radius:10px;padding:12px 17px;border:1px solid #fff6;color:white;background:#09162661}
 button:active,.action.pressed{transform:translateY(1px);filter:brightness(.83)}
 @media(hover:hover){.primary:hover{filter:brightness(1.09)}.tool:hover,.action:hover,.secondary:hover{background:#091626ca;border-color:var(--accent)}}
-#hud{position:absolute;left:var(--space);right:var(--space);top:var(--pad-top);text-shadow:0 2px 6px #04122183}
+#hud{position:absolute;left:max(var(--space),env(safe-area-inset-left));right:max(var(--space),env(safe-area-inset-right));top:var(--pad-top);text-shadow:0 2px 6px #04122183}
 #hud .item{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
 #hud .stats{display:flex;align-items:flex-start;gap:clamp(13px,3.8vw,60px);padding-right:104px}
 .label,.eyebrow{font-weight:760;text-transform:uppercase;letter-spacing:.13em;font-size:.73rem}
@@ -43,11 +43,11 @@ button:active,.action.pressed{transform:translateY(1px);filter:brightness(.83)}
 .meter i{display:block;width:100%;height:100%;background:var(--accent);transform-origin:left center}
 #flash{position:absolute;left:50%;top:20%;transform:translateX(-50%);text-align:center;max-width:90%;font:900 clamp(22px,3vw,48px)/1.1 var(--display);white-space:pre-line;text-shadow:0 1px 18px #09111ec2;letter-spacing:-.03em}
 #coach{position:absolute;bottom:var(--pad-low);left:50%;transform:translateX(-50%);width:max-content;max-width:min(660px,92vw);text-align:center;padding:11px 17px;background:#08121fbe;border:1px solid #ffffff36;backdrop-filter:blur(8px);border-radius:14px;line-height:1.6;color:#fffbef;font-size:.96rem;white-space:pre-line}
-#touch{position:absolute;right:var(--space);bottom:var(--pad-low);flex-flow:row-reverse wrap;max-width:min(480px,65%);justify-content:flex-start;align-items:end}
+#touch{position:absolute;right:max(var(--space),env(safe-area-inset-right));bottom:var(--pad-low);flex-flow:row-reverse wrap;max-width:min(480px,65%);justify-content:flex-start;align-items:end}
 #touch .action{padding:10px 15px;font-size:.96rem;font-weight:640;gap:7px}
 .action kbd{font:600 .83rem/1.15 var(--font);border:1px solid #fff7;border-bottom-width:2px;min-width:18px;border-radius:5px;padding:2px 4px}
 .action.pressed{background:var(--accent);color:var(--deep);border-color:transparent}
-#stick{position:absolute;left:22px;bottom:var(--pad-low);width:105px;height:105px;border:1px solid #ffffff61;border-radius:100px;background:#1018234e;display:grid;place-items:center;pointer-events:none}
+#stick{position:absolute;left:max(22px,env(safe-area-inset-left));bottom:var(--pad-low);width:105px;height:105px;border:1px solid #ffffff61;border-radius:100px;background:#1018234e;display:grid;place-items:center;pointer-events:none}
 #stick span{display:block;width:44px;height:44px;border-radius:55px;background:#ffffff48;border:1px solid #fffc;box-shadow:0 6px 15px #10141d20}
 #panels{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;overflow:auto;background:linear-gradient(90deg,rgba(5,14,24,.76),rgba(8,18,24,.22) 46%,transparent 78%)}
 #card{width:min(630px,84vw);display:grid;gap:21px;align-content:center;justify-items:start;text-align:left;padding-block:4vh;color:white;pointer-events:auto}
@@ -84,7 +84,7 @@ button:active,.action.pressed{transform:translateY(1px);filter:brightness(.83)}
 @media(max-height:520px) and (orientation:landscape){
  :root{--space:14px}#card,#panels:not(.intro):not(.ending) #card{gap:10px;padding-block:18px}#lead{font-size:1rem}
  #card h1,#panels:not(.intro) h1{font-size:clamp(36px,11vh,63px)}#aside{font-size:.85rem}
- #panels{align-content:safe center;justify-items:center}#coach{bottom:var(--space);max-width:43vw;font-size:.79rem}
+ #panels{align-content:safe center;justify-items:center}#coach{bottom:var(--pad-low);max-width:43vw;font-size:.79rem}
  #stick{width:90px;height:90px}#touch{max-width:42vw}#touch .action{min-height:46px}
  #flash{font-size:1.45rem}
 }
@@ -93,7 +93,7 @@ button:active,.action.pressed{transform:translateY(1px);filter:brightness(.83)}
 #card{gap:25px}#lead{max-width:31ch}#aside{max-width:37ch}
 .primary,.secondary{border-radius:24px}
 #hud{inset:0;position:fixed}
-.road{position:absolute;display:flex;align-items:flex-start;gap:3vw;top:var(--pad-top);left:var(--space);max-width:calc(100vw - 120px)}
+.road{position:absolute;display:flex;align-items:flex-start;gap:3vw;top:var(--pad-top);left:max(var(--space),env(safe-area-inset-left));max-width:calc(100vw - 120px)}
 .road small,#gift small{font-weight:770;font-size:.671rem;text-transform:uppercase;letter-spacing:.122em;color:#ffe4a5}
 .road b{display:block;color:#fffae5;font:900 clamp(21px,2.2vw,41px)/1.21 var(--display);letter-spacing:-.033em}
 .road #bank{color:#ffd350}
@@ -124,11 +124,19 @@ body #duoBadge{bottom:max(15px,env(safe-area-inset-bottom))}
 @media(max-width:480px){.road{display:grid;grid-template-columns:auto auto;gap:2px 16px}#lifeBar{width:53px}}
 @media(max-height:520px) and (orientation:landscape){
  #card h1{font-size:13vh}#card{gap:10px}#gift{gap:6px}#giftTitle{font-size:24px;margin-top:3px}
- #choices{width:85vw;grid-template-columns:repeat(3,1fr);gap:11px}
+ #choices{width:min(85vw,100vw - env(safe-area-inset-left) - env(safe-area-inset-right));grid-template-columns:repeat(3,1fr);gap:11px}
  #choices button{padding:10px 11px;display:flex;flex-direction:column;text-align:center;justify-content:center;align-items:center;gap:4px;border-radius:12px}
  #choices svg{width:44px;margin:0}#choices strong{font-size:16px}#choices span{font-size:12px;min-height:30px}
  #coach{bottom:var(--pad-low);max-width:66vw;font-size:.75rem}
- body #duoBadge{left:50%;bottom:4px;max-width:75vw;min-height:38px}
+ body #duoBadge{left:50%;bottom:max(4px,env(safe-area-inset-bottom));max-width:75vw;min-height:38px}
+}
+@media(max-height:510px) and (orientation:portrait){
+ #gift{gap:6px}#giftTitle{margin-top:0;font-size:22px}
+ #choices{gap:6px}#choices button{padding-block:7px}
+}
+@media(max-height:330px) and (orientation:landscape){
+ #gift{gap:4px}#giftTitle{margin:0;font-size:20px}
+ #choices button{padding:5px 7px;gap:2px}#choices svg{width:34px}
 }
 body:has(#gift:not([hidden])) #coach{display:none}
 #relic{font-size:.87rem;font-weight:600;max-width:min(86vw,612px);color:#ffe8b7;text-wrap:balance;line-height:1.41}
@@ -162,6 +170,15 @@ body:has(#gift:not([hidden])) #coach{display:none}
  body.touch #panels:is(.controls,.paused) #slot{display:none}
  #slot dl{font-size:.87rem;gap:4px 10px}
  #slot dt{padding:2px 6px}
+}
+@media(max-height:350px) and (orientation:landscape){
+ #panels.intro #card{width:min(74vw,510px);gap:6px;padding-left:6px;padding-block:8px max(8px,env(safe-area-inset-bottom))}
+ #panels.intro #eyebrow{max-width:calc(100vw - 208px);font-size:11px;line-height:1.15;padding-block:3px}
+ #panels.intro #card h1{transform:none;font-size:clamp(28px,13svh,43px)}
+ #panels.intro #lead{max-width:100%;font-size:15px;line-height:1.25}
+ #panels.intro .panel-buttons{margin-top:0}
+ #panels.intro .panel-buttons button{padding:7px 10px;min-height:44px}
+ #panels.intro #aside{max-width:100%;font-size:13px;line-height:1.25}
 }
 </style>
 </head>
@@ -4114,8 +4131,9 @@ void main() {
 #duoBadge:before{content:'';flex:none;width:8px;height:8px;background:#7ffed4;border-radius:50%}
 #duoBadge[hidden],body:has(#duo[open]) #duoBadge{display:none!important}
 @media(min-width:861px) and (hover:hover) and (pointer:fine){body:has(#duoBadge:not([hidden])) #coach{display:none!important}}
-@media(max-width:860px),(pointer:coarse){#duoBadge{font-size:11px;max-width:min(75vw,330px);bottom:calc(127px + env(safe-area-inset-bottom));padding:6px 11px}body:has(#duoBadge:not([hidden])) #coach{display:none!important}}
-@media(max-height:500px){#duo{padding:15px 19px}#duo p,#duo .duoNote{margin:5px 0}#duo .duoActions{margin:10px 0 0}#duoBadge{bottom:12px;max-width:34vw;left:42%}}
+@media(max-width:860px),(pointer:coarse){#duoBadge{font-size:11px;max-width:min(75vw,330px);bottom:calc(124px + var(--pad-low,16px));padding:6px 11px}body:has(#duoBadge:not([hidden])) #coach{display:none!important}}
+@media(max-height:500px){#duo{padding:15px 19px}#duo p,#duo .duoNote{margin:5px 0}#duo .duoActions{margin:10px 0 0}}
+@media(max-height:500px) and (orientation:landscape){#duoBadge{bottom:max(12px,env(safe-area-inset-bottom));max-width:32vw;left:42%}}
 `,da=r=>Array.isArray(r)&&r.length<=740&&r.every(e=>Number.isFinite(e)&&Math.abs(e)<1e10);function nf(r){let e=document.createElement("style");e.textContent=d0,document.head.append(e);let t=document.createElement("dialog"),n=document.createElement("button");t.id="duo",t.setAttribute("aria-labelledby","duoTitle"),t.innerHTML='<div class="network">Online · Zwei Geräte</div><h2 id="duoTitle"></h2><p id="duoLead"></p><div id="duoSlot"></div><p role="status" id="duoStatus"></p><div class="duoActions"></div>',n.id="duoBadge",n.type="button",n.hidden=!0,n.title="Online-Partie pausieren",document.body.append(t,n);let i=O=>t.querySelector(O),s=i("h2"),a=i("#duoLead"),o=i("#duoSlot"),c=i("[role=status]"),l=i(".duoActions"),h,u,d,p,m,v,f,g,_,x,y="",w,A,P=!1,F=!1,D=!1,V=()=>new URLSearchParams(location.hash.slice(1)).get("duo"),H=O=>typeof O=="string"&&/^[a-f0-9]{32}$/.test(O);function B(O){c.textContent=O}function j(O,R,z=""){y=t.dataset.step=O,s.textContent=R,a.textContent=z,B(""),l.replaceChildren(),o.replaceChildren(),t.open||t.showModal(),t.scrollTop=0,n.hidden=!0}function G(O,R,z,J=!1,oe=l){let Q=document.createElement("button");return Q.type="button",Q.dataset.action=O,Q.textContent=R,J&&(Q.dataset.main=""),Q.onclick=()=>{r.audio?.(),z(Q)},oe.append(Q),Q}function Z(){clearInterval(v),clearTimeout(g),clearInterval(f)}function q(O,R={}){return!!u?.send({op:O,round:$.round,...R})}function re(){Z(),h?.end(),h=null,u=d=null,Object.assign($,{active:!1,hold:!1,seat:0,round:"",there:null,ended:!1}),w=A=null,D=P=F=!1,m=null,n.hidden=!0,y="",delete document.body.dataset.duo}function ee(O=!0){O&&u&&q("leave");let R=$.active;if(re(),t.close(),V()!==null)try{history.replaceState(null,"",location.pathname+location.search)}catch{}R&&r.leave()}function de(){G("leave",$.active?"Partie verlassen":"Zurück",()=>ee())}function xe(){if(!p||$.seat!==0)return;let O=document.createElement("div");O.className="duoLink";let R=document.createElement("input");R.value=p,R.readOnly=!0,R.setAttribute("aria-label","Einladungslink"),R.type="url",R.onclick=()=>R.select(),O.append(R),o.append(O),G("copy","Kopieren",async J=>{try{await navigator.clipboard.writeText(p),J.textContent="Kopiert"}catch{R.select(),B("Link markiert. Wähle im Gerätemenü „Kopieren“.")}},!1,O);let z=document.createElement("p");z.className="duoNote",z.textContent="Teile den Link privat. Wer ihn hat, kann den freien Platz belegen. Lass diesen Tab offen.",o.append(z)}function _e(){j("wait","Dein Raum ist offen","Schick den Link an eine Person auf einem zweiten Gerät."),xe(),B("Warte auf den zweiten Platz …"),de()}function we(O=!1){j("lobby",$.seat?"Platz 2 ist deiner":"Beide sind da",r.about),O&&B("Die andere Seite hat neu geladen. Beginnt die Runde gemeinsam von vorn."),$.seat?O||B("Die andere Person kann die Partie jetzt starten."):G("start","Gemeinsam starten",()=>Me(!1),!0),de()}function se(){!h||!$.active||!u||($.hold=!0,r.freeze?.(),clearInterval(v),clearTimeout(g),j("pause","Gemeinsame Pause",r.keys||r.about),G("resume","Fortsetzen",()=>{$.host?Me(!0):q("resume")},!0),$.seat||xe(),de())}function le(){!$.active||$.hold||$.ended||!u||(q("pause"),se())}function ae(){h&&(clearInterval(v),clearTimeout(g),$.active&&($.hold=!0,r.freeze?.()),j("lost","Verbindung unterbrochen","Die Partie wartet. Die Verbindung wird automatisch neu aufgebaut."),$.seat?G("retry","Erneut versuchen",()=>h?.retryNow(),!0):xe(),de())}function Me(O){!u||$.seat||(O||($.round=ar()),D=O,x=performance.now(),j("ready","Gleich geht es los","Warte auf das zweite Gerät …"),de(),q("prepare",{resume:O}),clearTimeout(g),g=setTimeout(()=>{y==="ready"&&u?.close()},9e3))}function Pe(O,R){clearTimeout(g),clearInterval(v),j("count","2",O?"Weiter geht’s":"Gemeinsamer Start");let z=performance.now()+R;v=setInterval(()=>{if(!u||y!=="count"){clearInterval(v);return}let J=z-performance.now();if(s.textContent=String(Math.max(1,Math.ceil(J/1e3))),!(J>0)){if(clearInterval(v),t.close(),y="run",O||($.ended=!1,w=A=null,P=F=!1,$.there=null),$.active=!0,$.hold=!1,document.body.dataset.duo=String($.seat+1),O&&$.ended){S();return}O?r.thaw?.():r.start(),b(),document.hidden&&le()}},19)}function b(){if(!$.active||$.hold||$.ended||t.open)return;let O=r.badge?.($.there,!!A)||"Zu zweit · "+($.seat?"Platz 2":"Platz 1");O!==n.textContent&&(n.textContent=O),n.hidden=!!r.hideBadge?.()}function S(){let O=r.shared,R=!!A||O,z=Q=>r.rank?r.rank(Q.values,Q.won):Q.values[0],J=O||!A?0:z(w)-z(A),oe=O?r.outcome?.(w.won,w.values)||w.title:R?J===0?"Gleichstand":J>0?"Du gewinnst":"Platz zwei":"Dein Ergebnis";if(j("results",oe,O?w.text:R?r.rule:"Die andere Person spielt noch. Ihr Stand wird weiter aktualisiert."),!O){let Q=document.createElement("div");Q.className="duoScores",Q.innerHTML="<div>Du<b></b></div><div>Gegenüber<b></b></div>",Q.firstElementChild.querySelector("b").textContent=r.show(w.values),Q.lastElementChild.querySelector("b").textContent=A?r.show(A.values):$.there?r.show($.there):"…",o.append(Q)}R&&(P||G("again","Revanche",()=>{P=!0,q("again"),S(),k()},!0),P?B("Warte auf das zweite Ja …"):F&&B("Die andere Person möchte noch einmal spielen.")),de()}function k(){P&&F&&$.host&&Me(!1)}function L(O,R,z){if(!$.active||$.ended)return;let J=r.read?.()||[];$.ended=!0,w={won:O,values:J,title:R,text:z},r.freeze?.(),q("end",{won:O,values:J}),S()}function M(){re(),r.leave(),j("closed","Partie beendet","Die andere Person hat den Raum verlassen."),G("leave","Zum Start",()=>ee(!1),!0)}function C(O,R){if(O!==u)return;_=performance.now();let z=R.op;if(z==="leave"){M();return}if(z==="hello"&&H(R.serial)){let J=!!d&&d!==R.serial;d=R.serial,!J&&$.active&&R.round===$.round&&R.active===!0?$.ended?($.hold=!1,q("end",{won:w.won,values:w.values}),S()):se():we(J||$.active||R.active);return}if(d){if(z==="prepare"&&$.seat&&H(R.round)&&typeof R.resume=="boolean"){if(R.resume&&(!$.active||R.round!==$.round||!$.hold&&!$.ended)||!R.resume&&!["lobby","results","ready"].includes(y)||!R.resume&&y==="results"&&!P)return;$.round=R.round,D=R.resume,j("ready","Beide bereit"),q("ack");return}if(R.round===$.round){if(z==="ack"&&y==="ready"&&!$.seat){let J=Math.min(500,Math.round((performance.now()-x)/2));q("go",{delay:1900-J}),Pe(D,1900);return}if(z==="go"&&y==="ready"&&$.seat&&Number.isInteger(R.delay)&&R.delay>=1400&&R.delay<=1900){Pe(D,R.delay);return}if($.active)if(z==="state"&&da(R.values)&&!A&&!$.hold){if(r.accept&&!r.accept(R.values))return;if($.there=R.values,r.receive?.(R.values),b(),$.ended&&!r.shared&&y==="results"){let J=o.querySelector(".duoScores div:last-child b");J&&(J.textContent=r.show(R.values))}}else if(z==="end"&&da(R.values)&&typeof R.won=="boolean")if(r.shared)$.guest&&!$.ended&&(!r.acceptEnd||r.acceptEnd(R.values))&&(r.final?.(R.won,R.values),$.ended=!0,w={won:R.won,values:R.values,title:R.won?"Geschafft":"Runde beendet",text:r.summary?.(R.values)||r.rule},r.freeze?.(),S());else{if(r.accept&&!r.accept(R.values))return;A={won:R.won,values:R.values},$.there=R.values,$.ended?S():b()}else z==="pause"&&!$.hold&&!A?se():z==="resume"&&$.host&&(y==="pause"||$.ended)?Me(!0):z==="again"&&y==="results"?(F=!0,S(),k()):z==="action"&&!$.hold&&!$.ended&&da(R.values)&&r.action?.(R.values)}}}async function U(O){let R=!!O,z;try{z=tf(i("#duoServer").value.trim(),i("#duoName").value,i("#duoPass").value)}catch(oe){B(oe.message);return}re(),$.seat=R?1:0,m=ar(),j("connect",R?"Du trittst bei":"Raum wird erstellt","Die Geräte suchen eine direkte Verbindung."),de();let J=new Rl({id:r.id,host:!R,key:O||ar(),turn:z},{status(oe){h===J&&!u&&B(oe)},ready(oe){if(h!==J||d||u)return;let Q=new URL(location.protocol==="file:"?"https://godmodeai2025.github.io/"+r.id+"/":location.origin+location.pathname);Q.hash="duo="+oe,p=Q.href,_e()},retry(){h===J&&ae()},up(oe){if(h!==J||u){oe.close();return}u=oe,_=performance.now(),q("hello",{serial:m,active:$.active})},message(oe,Q){h===J&&C(oe,Q)},down(oe){h!==J||oe!==u||(u=null,ae())}});h=J;try{if(await J.run(),h!==J)return;f=setInterval(()=>{if(u){if(performance.now()-_>14e3){u.close();return}q("alive")}},3600)}catch(oe){h===J&&B(oe.message||"Die Verbindung ist fehlgeschlagen.")}}function I(){let O=V();if(O!==null&&!H(O)){j("invalid","Unvollständige Einladung","Lass dir den vollständigen Link schicken."),de();return}j("setup",O?"Einladung zum Spiel":"Online zu zweit",r.about),o.innerHTML=`<p class="duoNote">Zwei Geräte mit Internet. Für die Verbindung verwenden wir PeerJS Cloud und Google STUN. Beim direkten Spielen können die Beteiligten die IP-Adresse der Gegenseite sehen. Die Spieldaten sind zusätzlich hybrid verschlüsselt. Kein Mikrofon, keine Kamera.</p>
       <details><summary>Eigener TURN-Server (optional)</summary>
       <p class="duoNote">Für eingeschränkte Netze. Die Angaben bleiben in diesem Tab und werden nur für den gewählten Dienst verwendet.</p>
